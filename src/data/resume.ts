@@ -6,7 +6,7 @@
 // searches that return exactly that number, and store numbers carry the date
 // they were read. When a number changes, update it here and bump `asOf`.
 
-export const asOf = "Oct 2026";
+export const asOf = "Dec 2026";
 
 export const profile = {
   name: "Amey Pawar",
@@ -41,18 +41,18 @@ function mergedSearch(filter: string): string {
 const UPSTREAM = "-user:ameyypawar -org:voss-labs -repo:devdattatalele/VFORUM";
 
 export const openSource = {
-  merged: 68,
+  merged: 85,
   projects: 12,
   url: mergedSearch(UPSTREAM),
   top: [
     {
       name: "OpenObserve",
-      merged: 25,
-      url: mergedSearch("repo:openobserve/openobserve"),
+      merged: 35,
+      url: mergedSearch("org:openobserve"),
     },
     {
       name: "gitoxide",
-      merged: 24,
+      merged: 25,
       url: mergedSearch("repo:GitoxideLabs/gitoxide"),
     },
   ],
@@ -88,10 +88,10 @@ export const experience: ExperienceEntry[] = [
     orgUrl: "https://github.com/openobserve/openobserve",
     dates: "Aug 2026 – Present",
     about:
-      "Open-source observability platform for logs, metrics and traces · 22k GitHub stars",
+      "Open-source observability platform for logs, metrics and traces · 23k GitHub stars",
     summary:
-      "25 merged PRs across search, alerts, PromQL and metrics, OTLP ingest, pipelines, compaction and migrations",
-    summaryUrl: mergedSearch("repo:openobserve/openobserve"),
+      "35 merged PRs across search, alerts, PromQL and metrics, OTLP ingest, pipelines, compaction, migrations, Helm chart and pino transport",
+    summaryUrl: mergedSearch("org:openobserve"),
     bullets: [
       {
         text: "Made realtime metric alerts fire once per label set on the remote_write, OpenTelemetry (OTLP) and JSON ingest paths, instead of once per request",
@@ -106,8 +106,18 @@ export const experience: ExperienceEntry[] = [
         prs: [pr(O2, 14115), pr(O2, 15113)],
       },
       {
-        text: "Made SQLite migrations stop on a lost migration history instead of replaying the whole chain, and made failing migrations safe to re-run",
-        prs: [pr(O2, 15087)],
+        text: "Made the RUM and legacy Splunk HEC ingest routes answer an overload with 503 instead of 400, so senders retry instead of dropping the batch",
+        prs: [pr(O2, 17225), pr(O2, 17346)],
+      },
+      {
+        text: "Apache DataFusion (OpenObserve's query engine): reported a wrong-results bug in filter pushdown, fixed upstream",
+        prs: [
+          {
+            label: "#26545",
+            url: "https://github.com/apache/datafusion/issues/26545",
+          },
+          pr("apache/datafusion", 27117),
+        ],
       },
     ],
   },
@@ -119,7 +129,7 @@ export const experience: ExperienceEntry[] = [
     about:
       "Pure-Rust implementation of Git · 12k GitHub stars · 12th-most commits of all contributors",
     summary:
-      "24 merged PRs across Git-compatible parsing, diff and rename tracking, pack compression, transport and error handling",
+      "25 merged PRs across Git-compatible parsing, diff and rename tracking, pack compression, transport and error handling",
     summaryUrl: mergedSearch("repo:GitoxideLabs/gitoxide"),
     bullets: [
       {
@@ -145,9 +155,9 @@ export const experience: ExperienceEntry[] = [
     org: "Rust & TypeScript open-source projects",
     dates: "Jun 2026 – Present",
     summary:
-      "19 merged PRs: GitButler (4), Kestra (3), Windmill (3), MCP Rust SDK (2), tokio (2), tower, qdrant, Mastra, LlamaIndex, MCP servers",
+      "25 merged PRs: Windmill (8), GitButler (4), Kestra (4), MCP Rust SDK (2), tokio (2), tower, qdrant, Mastra, LlamaIndex, MCP servers",
     summaryUrl: mergedSearch(
-      `${UPSTREAM} -repo:openobserve/openobserve -repo:GitoxideLabs/gitoxide`
+      `${UPSTREAM} -org:openobserve -repo:GitoxideLabs/gitoxide`
     ),
     bullets: [
       {
