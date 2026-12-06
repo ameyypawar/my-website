@@ -21,6 +21,9 @@ export const metadata: Metadata = {
 // (.github/workflows/resume-pdf.yml). Keep it one column, in reading order:
 // no tables, grids or right-aligned columns.
 
+// VOSS Labs stays on the homepage but is left off the resume.
+const resumeExperience = experience.filter((entry) => entry.org !== "VOSS Labs");
+
 function ExternalLink({ href, children }: { href: string; children: ReactNode }) {
   return (
     <a
@@ -83,7 +86,7 @@ export default function ResumePage() {
 
         <section className="resume-section">
           <h3 className="resume-section-label">Experience</h3>
-          {experience.map((entry) => (
+          {resumeExperience.map((entry) => (
             <div key={`${entry.title}-${entry.org}`} className="resume-entry">
               <p>
                 <strong>{entry.title}</strong>
